@@ -1,0 +1,56 @@
+{
+  "name": "moviewatch",
+  "version": "1.0.0",
+  "description": "A self-contained Electron desktop app that plays local movies and TV shows from a folder, auto-organizing them by filename with autoplay, shuffle, autoskip, and watched tracking.",
+  "author": "MovieWatch",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "test": "node test/scanner.test.js"
+  },
+  "devDependencies": {
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.moviewatch.app",
+    "productName": "MovieWatch",
+    "files": [
+      "main.js",
+      "preload.js",
+      "libraryScanner.js",
+      "index.html",
+      "renderer.js",
+      "styles.css"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "mac": {
+      "category": "public.app-category.entertainment",
+      "icon": "build/icon.png",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "category": "AudioVideo",
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    }
+  }
+}

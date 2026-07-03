@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MovieWatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <header class="sidebar-head">
+          <div class="brand">
+            <span class="brand-reel" aria-hidden="true"></span>
+            <h1>MovieWatch</h1>
+          </div>
+          <button class="btn btn-folder" id="chooseFolder" type="button">
+            Choose folder
+          </button>
+          <div class="folder-path" id="folderPath" title=""></div>
+          <input
+            class="search"
+            id="search"
+            type="search"
+            placeholder="Search library…"
+            aria-label="Search library"
+            autocomplete="off"
+          />
+          <div class="queue-actions">
+            <button class="btn btn-ghost" id="playAll" type="button">Play all</button>
+            <button class="btn btn-ghost" id="shuffleAll" type="button">Shuffle all</button>
+          </div>
+        </header>
+        <nav class="tree" id="tree" aria-label="Library">
+          <p class="empty-hint" id="emptyHint">
+            Choose a folder to build your library.
+          </p>
+        </nav>
+      </aside>
+
+      <main class="stage">
+        <div class="player-wrap">
+          <div class="video-shell" id="videoShell">
+            <video id="video" preload="metadata"></video>
+            <div class="now-playing" id="nowPlaying">
+              <span class="np-kicker">Now playing</span>
+              <span class="np-title" id="npTitle">Nothing selected</span>
+            </div>
+            <div class="poster-placeholder" id="poster">
+              <span class="poster-reel" aria-hidden="true"></span>
+              <p>Select something from your library to begin.</p>
+            </div>
+          </div>
+
+          <div class="controls" id="controls">
+            <div class="scrubber">
+              <input
+                class="seek"
+                id="seek"
+                type="range"
+                min="0"
+                max="1000"
+                value="0"
+                step="1"
+                aria-label="Seek"
+              />
+              <div class="buffered" id="buffered"></div>
+            </div>
+
+            <div class="control-row">
+              <div class="cluster left">
+                <button class="ctrl" id="prevBtn" type="button" title="Previous (P)" aria-label="Previous">⏮</button>
+                <button class="ctrl play" id="playBtn" type="button" title="Play/Pause (Space)" aria-label="Play or pause">▶</button>
+                <button class="ctrl" id="nextBtn" type="button" title="Next (N)" aria-label="Next">⏭</button>
+                <span class="time" id="time"><span id="curTime">0:00</span> / <span id="durTime">0:00</span></span>
+              </div>
+
+              <div class="cluster right">
+                <div class="volume">
+                  <button class="ctrl" id="muteBtn" type="button" title="Mute (M)" aria-label="Mute">🔊</button>
+                  <input class="vol" id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume" />
+                </div>
+                <label class="speed">
+                  <span>Speed</span>
+                  <select id="speed" aria-label="Playback speed">
+                    <option value="0.5">0.5x</option>
+                    <option value="0.75">0.75x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="1.75">1.75x</option>
+                    <option value="2">2x</option>
+                  </select>
+                </label>
+                <button class="ctrl toggle" id="autoplayBtn" type="button" aria-pressed="true" title="Autoplay">Autoplay</button>
+                <button class="ctrl toggle" id="skipBtn" type="button" aria-pressed="true" title="Skip watched">Autoskip</button>
+                <button class="ctrl toggle" id="shuffleBtn" type="button" aria-pressed="false" title="Shuffle">Shuffle</button>
+                <button class="ctrl" id="fullscreenBtn" type="button" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

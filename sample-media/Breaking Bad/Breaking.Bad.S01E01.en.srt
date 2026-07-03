@@ -1,0 +1,3 @@
+MovieWatch sample placeholder file.
+NOT a real/playable media file - for testing triage/UI only.
+name: Breaking.Bad.S01E01.en.srt
